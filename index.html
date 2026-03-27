@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحليل الاختبارات القصيرة</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', sans-serif; }
+    html, body { background: #f0f4f8; height: 100%; }
+    :root {
+      --primary: #0891b2;
+      --success: #06b6d4;
+      --warning: #d97706;
+      --danger: #dc2626;
+    }
+    .num-input {
+      width: 60px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      background: #f8fafc;
+    }
+    .num-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+    thead th { background: var(--primary); color: #fff; padding: 10px 8px; font-weight: 700; font-size: 12px; }
+    tbody tr:nth-child(even) { background: #f1f5f9; }
+    tbody tr:hover { background: #e8f0f8; }
+    tbody td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+    .level-badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .level-A { background: #d1fae5; color: #065f46; }
+    .level-B { background: #dbeafe; color: #1e3a8a; }
+    .level-C { background: #fef9c3; color: #713f12; }
+    .level-D { background: #ffedd5; color: #7c2d12; }
+    .level-E { background: #fee2e2; color: #7f1d1d; }
+    .stat-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 14px 16px; text-align: center; }
+    .stat-card .value { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .stat-card .label { font-size: 11px; color: #64748b; margin-top: 3px; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: background 0.2s; }
+    .btn-primary:hover { background: #1e4158; }
+    .btn-secondary { background: #64748b; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+    .btn-secondary:hover { background: #475569; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-weight: 600; color: #334155; margin-bottom: 6px; font-size: 13px; }
+    .form-input { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #f8fafc; position: relative; z-index: 1; }
+    .form-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+    select.form-input { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: left 8px center; background-size: 20px; padding-left: 30px; position: relative; z-index: 10; }
+    select.form-input option { background: #ffffff; color: #1f2937; padding: 8px; }
+    select.form-input option:checked { background: #0891b2; color: #ffffff; }
+    .page { display: none; }
+    .page.active { display: block; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="direction:rtl;margin:0;padding:0;">
+  <div class="w-full h-full overflow-auto flex flex-col" style="margin:0;padding:0;"><!-- Page 1: Input -->
+   <div id="page1" class="page active w-full">
+    <div style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);" class="w-full px-6 py-4">
+     <div class="max-w-7xl mx-auto text-center">
+      <h1 id="main-title" class="text-white text-2xl font-extrabold">تحليل الاختبارات القصيرة</h1>
+      <h1 id="school-name" class="text-white text-xl font-bold mt-2">مدرسة مرفع دارس للتعليم الأساسي (٦-١٠)</h1>
+      <p class="text-white text-sm mt-2 opacity-90">إدخال البيانات الأساسية</p>
+     </div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 py-8 w-full">
+     <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-xl font-bold text-slate-800 mb-6">📋 البيانات الأساسية</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+       <div class="form-group">
+        <label class="form-label">المعلمة *</label> <input type="text" id="teacher_name" class="form-input" placeholder="أدخل اسم المعلمة" oninput="updateConfig()">
+       </div>
+       <div class="form-group">
+        <label class="form-label">المادة *</label> <select id="subject_name" class="form-input" onchange="updateConfig()"> <option value="">-- اختر المادة --</option> <option value="الدراسات الاجتماعية">الدراسات الاجتماعية</option> <option value="التربية الإسلامية">التربية الإسلامية</option> <option value="الرياضيات">الرياضيات</option> <option value="اللغة العربية">اللغة العربية</option> <option value="اللغة الإنجليزية">اللغة الإنجليزية</option> <option value="الكيمياء">الكيمياء</option> <option value="الفيزياء">الفيزياء</option> <option value="الأحياء">الأحياء</option> </select>
+       </div>
+       <div class="form-group">
+        <label class="form-label">الصف *</label> <select id="class_name" class="form-input" onchange="updateConfig()"> <option value="">-- اختر --</option> <option value="الصف السادس">الصف السادس</option> <option value="الصف السابع">الصف السابع</option> <option value="الصف الثامن">الصف الثامن</option> <option value="الصف التاسع">الصف التاسع</option> <option value="الصف العاشر">الصف العاشر</option> </select>
+       </div>
+       <div class="form-group">
+        <label class="form-label">درجة الاختبار *</label> <select id="quiz_grade" class="form-input" onchange="updateConfig()"> <option value="">-- اختر --</option> <option value="15">15 درجة</option> <option value="10">10 درجات</option> </select>
+       </div>
+       <div class="form-group">
+        <label class="form-label">الفصل الدراسي *</label> <select id="semester" class="form-input" onchange="updateConfig()"> <option value="">-- اختر --</option> <option value="الفصل الأول">الفصل الأول</option> <option value="الفصل الثاني">الفصل الثاني</option> </select>
+       </div>
+      </div>
+     </div><!-- Demo Data Buttons -->
+     <div class="flex gap-3 mb-6 flex-wrap">
+      <button class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg font-semibold text-sm hover:shadow-lg transition" onclick="loadDemoData()"> <i data-lucide="database" style="width:16px;height:16px;"></i> بيانات تجريبية </button> <button class="flex items-center gap-2 px-4 py-2 bg-slate-400 text-white rounded-lg font-semibold text-sm hover:shadow-lg transition" onclick="clearDemoData()"> <i data-lucide="trash-2" style="width:16px;height:16px;"></i> مسح البيانات </button> <button class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg font-semibold text-sm hover:shadow-lg transition" onclick="exportToExcel()"> <i data-lucide="download" style="width:16px;height:16px;"></i> تصدير إلى Excel </button> <button class="flex items-center gap-2 px-4 py-2 bg-purple-500 text-white rounded-lg font-semibold text-sm hover:shadow-lg transition" onclick="document.getElementById('excel-input').click()"> <i data-lucide="upload" style="width:16px;height:16px;"></i> استيراد من Excel </button> <input type="file" id="excel-input" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importFromExcel(event)">
+     </div><!-- Grading Guide -->
+     <div id="grading-guide" class="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-lg" style="display:none;">
+      <h3 class="font-bold text-slate-700 mb-3 text-sm">📋 معايير التقييم:</h3>
+      <table id="guide-table" class="w-full text-sm">
+       <tbody></tbody>
+      </table>
+     </div><!-- Data Entry Table -->
+     <div id="input-section" style="display:none;">
+      <h3 class="font-bold text-slate-700 mb-4 text-sm">📝 إدخال البيانات حسب الشعب</h3>
+      <div class="flex flex-wrap gap-2 mb-4">
+       <button class="btn-primary" onclick="addClassRow()"><i data-lucide="plus" style="width:14px;height:14px;"></i>إضافة شعبة</button> <button class="btn-secondary" onclick="clearAllRows()"><i data-lucide="trash-2" style="width:14px;height:14px;"></i>مسح البيانات</button>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full border-collapse">
+        <thead id="input-thead"></thead>
+        <tbody id="input-tbody"></tbody>
+       </table>
+      </div>
+     </div><!-- Navigation -->
+     <div class="flex gap-3 mt-8 justify-end">
+      <button class="btn-primary" onclick="goToPage(2)" style="background: var(--primary);"> <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>الصفحة التالية </button>
+     </div>
+    </div>
+    <div class="bg-slate-200 text-center py-3 text-sm text-slate-600 mt-8 border-t">
+     <div style="font-weight:600;">
+      تصميم الأستاذة <span id="page1-designer">زينب الحديدي</span>
+     </div>
+    </div>
+   </div><!-- Page 2: Analysis & Recommendations -->
+   <div id="page2" class="page">
+    <div style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);" class="w-full px-6 py-4">
+     <div class="max-w-7xl mx-auto text-center">
+      <h1 id="main-title2" class="text-white text-2xl font-extrabold">تحليل الاختبارات القصيرة</h1>
+      <h1 id="school-name2" class="text-white text-xl font-bold mt-2">مدرسة مرفع دارس للتعليم الأساسي (٦-١٠)</h1>
+      <p class="text-white text-sm mt-2 opacity-90">التحليل والتوصيات</p>
+     </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-6 w-full"><!-- Header Info -->
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-white rounded-lg shadow p-4">
+      <div><span class="font-semibold text-slate-600">المادة:</span> <span id="header-subject" class="font-bold">—</span>
+      </div>
+      <div><span class="font-semibold text-slate-600">المعلمة:</span> <span id="header-teacher" class="font-bold">—</span>
+      </div>
+      <div><span class="font-semibold text-slate-600">الصف:</span> <span id="header-class" class="font-bold">—</span>
+      </div>
+      <div><button class="btn-primary no-print" onclick="window.print()" style="background:var(--primary);"><i data-lucide="printer" style="width:14px;height:14px;"></i>طباعة</button>
+      </div>
+      <div><button class="btn-primary no-print" onclick="saveAnalysisData()" style="background:#10b981;"><i data-lucide="download" style="width:14px;height:14px;"></i>حفظ</button>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="stat-card">
+       <div class="value" id="best-mastery">
+        —
+       </div>
+       <div class="label">
+        أعلى نسبة إجادة
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="value" id="avg-mastery">
+        —
+       </div>
+       <div class="label">
+        متوسط الإجادة
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="value" id="most-deficit">
+        —
+       </div>
+       <div class="label">
+        أعلى نسبة تدني
+       </div>
+      </div>
+     </div><!-- Analysis Table -->
+     <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+      <div id="table-header" class="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-white">
+       <h2 id="table-title" class="font-bold text-sm">📊 تحليل البيانات</h2>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full" id="analysis-table">
+        <thead id="analysis-thead"></thead>
+        <tbody id="analysis-tbody"></tbody>
+       </table>
+      </div>
+     </div><!-- Weakest Questions Analysis -->
+     <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+      <div class="bg-gradient-to-r from-amber-600 to-amber-700 px-4 py-3 text-white">
+       <h2 class="font-bold text-sm">📊 تحليل الشعب (الإجادة والتدني)</h2>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full" id="section-analysis-table">
+        <thead id="section-analysis-thead"></thead>
+        <tbody id="section-analysis-tbody"></tbody>
+       </table>
+      </div>
+     </div><!-- Designer Footer -->
+     <div class="bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-lg shadow p-4 text-center mb-6">
+      <p class="text-sm font-semibold">تصميم الأستاذة <span id="designer-display">زينب الحديدي</span></p>
+     </div><!-- Navigation -->
+     <div class="flex gap-3 justify-between mb-6">
+      <button class="btn-primary" onclick="goToPage(3)" style="background: var(--primary);"><i data-lucide="arrow-left" style="width:14px;height:14px;"></i>التحليل العام</button> <button class="btn-secondary" onclick="goToPage(1)"> <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>الصفحة السابقة </button>
+     </div>
+    </div>
+    <div class="bg-slate-200 text-center py-3 text-sm text-slate-600 border-t">
+     <div style="font-weight:600;">
+      تصميم الأستاذة <span id="page2-designer">زينب الحديدي</span>
+     </div>
+    </div>
+   </div><!-- Page 3: Comparison -->
+   <div id="page3" class="page">
+    <div style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);" class="w-full px-6 py-4">
+     <div class="max-w-7xl mx-auto text-center">
+      <h1 id="main-title3" class="text-white text-2xl font-extrabold">تحليل الاختبارات القصيرة</h1>
+      <h1 id="school-name3" class="text-white text-xl font-bold mt-2">مدرسة مرفع دارس للتعليم الأساسي (٦-١٠)</h1>
+      <p class="text-white text-sm mt-2 opacity-90">مقارنة المواد والمراحل</p>
+     </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-6 w-full"><!-- Filters -->
+     <div class="bg-white rounded-lg shadow p-4 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+       <div class="form-group">
+        <label class="form-label">نوع المقارنة *</label> <select id="compare-filter-type" onchange="updateComparisonFilters()" class="form-input"> <option value="">-- اختر --</option> <option value="by_subject">حسب المواد</option> <option value="by_grade">حسب المرحلة الدراسية</option> <option value="by_test">حسب الاختبار</option> </select>
+       </div>
+       <div class="form-group">
+        <label class="form-label" id="secondary-label">الخيار الأول</label> <select id="compare-secondary-filter" onchange="updateSecondaryFilter()" class="form-input"> <option value="">-- اختر --</option> </select>
+       </div>
+       <div class="form-group">
+        <label class="form-label" id="tertiary-label" style="display:none;">الخيار الثاني</label> <select id="compare-tertiary-filter" onchange="updateComparisonDisplay()" class="form-input" style="display:none;"> <option value="">-- اختر --</option> </select>
+       </div>
+      </div>
+     </div><!-- Stats Cards -->
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div class="stat-card">
+       <div class="value" id="comp-best-subject">
+        —
+       </div>
+       <div class="label">
+        أفضل مادة
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="value" id="comp-avg-mastery">
+        —
+       </div>
+       <div class="label">
+        متوسط الإجادة
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="value" id="comp-worst-subject">
+        —
+       </div>
+       <div class="label">
+        الأقل أداءً
+       </div>
+      </div>
+     </div><!-- Comparison Table -->
+     <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+      <div class="bg-gradient-to-r from-purple-600 to-purple-700 px-4 py-3 text-white">
+       <h2 class="font-bold text-sm">📊 جدول المقارنات</h2>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full" id="comparison-table">
+        <thead id="comparison-thead"></thead>
+        <tbody id="comparison-tbody"></tbody>
+       </table>
+      </div>
+     </div><!-- Teachers Performance Table -->
+     <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-white">
+       <h2 class="font-bold text-sm">👨‍🏫 أداء المعلمات والمواد</h2>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full" id="teachers-table">
+        <thead id="teachers-thead"></thead>
+        <tbody id="teachers-tbody"></tbody>
+       </table>
+      </div>
+     </div><!-- Summary Stats -->
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <div class="bg-white rounded-lg shadow p-4">
+       <h3 class="font-bold text-slate-700 mb-3 text-sm">📈 الأعلى إجادة (أفضل 5)</h3>
+       <div id="top-mastery-list" class="space-y-2"></div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4">
+       <h3 class="font-bold text-slate-700 mb-3 text-sm">⚠️ الأعلى تدني (الأضعف 5)</h3>
+       <div id="top-deficit-list" class="space-y-2"></div>
+      </div>
+     </div><!-- Designer Footer -->
+     <div class="bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-lg shadow p-4 text-center mb-6">
+      <p class="text-sm font-semibold">تصميم الأستاذة <span id="designer-display3">زينب الحديدي</span></p>
+     </div><!-- Navigation -->
+     <div class="flex gap-3 justify-between mb-6">
+      <button class="btn-secondary" onclick="goToPage(2)"> <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>الصفحة السابقة </button> <button class="btn-primary no-print" onclick="window.print()" style="background:var(--primary);"><i data-lucide="printer" style="width:14px;height:14px;"></i>طباعة</button>
+     </div>
+    </div>
+    <div class="bg-slate-200 text-center py-3 text-sm text-slate-600 border-t">
+     <div style="font-weight:600;">
+      تصميم الأستاذة <span id="page3-designer">زينب الحديدي</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    let currentData = { subject: '', teacher: '', date: '', quizType: '', quizGrade: '', semester: '', classes: [] };
+    let nextId = 1;
+
+    const defaultConfig = {
+      title: "تحليل الاختبارات القصيرة",
+      school_name: "مدرسة مرفع دارس للتعليم الأساسي (٦-١٠)",
+      designer_name: "زينب الحديدي",
+      semester: ""
+    };
+
+    const recommendations = {
+      therapy: "📋 خطة علاجية مكثفة:\n• جلسات فردية أسبوعية للطالبات الضعيفات\n• تركيز على المفاهيم الأساسية\n• تقييمات يومية قصيرة\n• تعزيزات فورية عند التحسن",
+      meeting: "👥 لقاء مع الطالبات:\n• نقاش أسباب الصعوبات\n• التعرف على الحواجز التعليمية\n• وضع خطة مشتركة للتحسن\n• دعم معنوي وتحفيز",
+      practice: "✏️ تعزيز التمارين العملية:\n• زيادة عدد التمارين المنزلية\n• تطبيق عملي أسبوعي\n• مراجعة جماعية للحلول\n• ألعاب تعليمية تفاعلية",
+      revision: "📚 مراجعة الدروس الأساسية:\n• إعادة تدريس المفاهيم الأساسية\n• استخدام طرق تدريس متنوعة\n• عمل ملخصات مركزة\n• ربط بين الدروس الجديدة والقديمة",
+      enrichment: "🌟 برنامج إثراء للطالبات المتفوقات:\n• مشاريع بحثية متقدمة\n• قراءات إضافية متخصصة\n• تطبيقات عملية معقدة\n• فرص للقيادة والتدريس",
+      motivation: "💪 جلسات تحفيز وبناء الثقة:\n• تقديم كلمات تشجيع فردية\n• الاحتفال بالتقدم الصغير\n• ربط المادة بواقع الحياة\n• دعم نفسي مستمر",
+      recognition: "🏆 تكريم الطالبات المتفوقات:\n• شهادات تقدير وجوائز رمزية\n• إعلان أسماء المتفوقات في الإذاعة المدرسية\n• لوحة شرف شهرية للطالبات الممتازات\n• إرسال رسالة تقدير لأولياء الأمور"
+    };
+
+    const performanceTypes = ['معرفة', 'تطبيق', 'تقييم'];
+
+    const gradeGuides = {
+      '15': [
+        { grade: 'أ', range: '14-15' },
+        { grade: 'ب', range: '12-13' },
+        { grade: 'ج', range: '10-11' },
+        { grade: 'د', range: '8-9' },
+        { grade: 'ه', range: '7 فأقل' }
+      ],
+      '10': [
+        { grade: 'أ', range: '9-10' },
+        { grade: 'ب', range: '8' },
+        { grade: 'ج', range: '7' },
+        { grade: 'د', range: '5-6' },
+        { grade: 'ه', range: 'أقل من 5' }
+      ]
+    };
+
+    function updateConfig() {
+      currentData.subject = document.getElementById('subject_name').value;
+      currentData.teacher = document.getElementById('teacher_name').value;
+      currentData.className = document.getElementById('class_name').value;
+      currentData.quizGrade = document.getElementById('quiz_grade').value;
+      currentData.semester = document.getElementById('semester').value;
+      
+      const guideDiv = document.getElementById('grading-guide');
+      const inputSection = document.getElementById('input-section');
+      
+      if (currentData.quizGrade) {
+        guideDiv.style.display = 'block';
+        inputSection.style.display = 'block';
+        renderGradingGuide();
+        renderInputTable();
+      } else {
+        guideDiv.style.display = 'none';
+        inputSection.style.display = 'none';
+      }
+    }
+
+    function renderGradingGuide() {
+      const tbody = document.getElementById('guide-table').querySelector('tbody');
+      tbody.innerHTML = '';
+      const guide = gradeGuides[currentData.quizGrade];
+      guide.forEach(g => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-2 font-bold text-slate-700 text-center" style="border:1px solid #e2e8f0;">التقدير: ${g.grade}</td>
+          <td class="p-2 text-slate-700 text-center" style="border:1px solid #e2e8f0;">النطاق: ${g.range}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderInputTable() {
+      const thead = document.getElementById('input-thead');
+      const guide = gradeGuides[currentData.quizGrade];
+
+      thead.innerHTML = `
+        <tr style="background: #3b82f6; color: #fff;">
+          <th class="p-2 text-right text-xs">#</th>
+          <th class="p-2 text-right text-xs">الشعبة</th>
+          <th class="p-2 text-right text-xs">عدد الطالبات</th>
+          ${guide.map(g => `<th class="p-2 text-center text-xs">${g.grade} (${g.range})</th>`).join('')}
+          <th class="p-2 text-center text-xs">حذف</th>
+        </tr>
+      `;
+
+      if (currentData.classes.length === 0) {
+        addClassRow();
+      } else {
+        renderClassRows();
+      }
+    }
+
+    function addClassRow() {
+      const id = nextId++;
+      const guide = gradeGuides[currentData.quizGrade];
+      const newClass = { id, name: '', studentCount: '', grades: Array(guide.length).fill('') };
+      currentData.classes.push(newClass);
+      renderClassRow(newClass);
+    }
+
+    function renderClassRow(cls) {
+      const tbody = document.getElementById('input-tbody');
+      const guide = gradeGuides[currentData.quizGrade];
+      
+      const tr = document.createElement('tr');
+      tr.dataset.id = cls.id;
+      tr.style.borderBottom = '1px solid #e2e8f0';
+
+      let html = `
+        <td class="p-2 text-slate-400 font-bold row-num">1</td>
+        <td class="p-2">
+          <select onchange="updateClassData(${cls.id}, 'name', this.value)" 
+            style="width:100px;border:1.5px solid #cbd5e1;border-radius:6px;padding:5px;font-size:12px;">
+            <option value="">-- اختر --</option>
+            ${Array.from({length: 10}, (_, i) => `<option value="${i + 1}" ${cls.name === String(i + 1) ? 'selected' : ''}>الشعبة ${i + 1}</option>`).join('')}
+          </select>
+        </td>
+        <td class="p-2">
+          <input type="number" placeholder="العدد" value="${cls.studentCount}" min="1"
+            style="width:80px;border:1.5px solid #cbd5e1;border-radius:6px;padding:5px;font-size:12px;text-align:center;"
+            oninput="updateClassData(${cls.id}, 'studentCount', this.value)" />
+        </td>
+      `;
+
+      guide.forEach((g, idx) => {
+        html += `
+          <td class="text-center">
+            <input type="number" min="0" class="num-input" value="${cls.grades[idx]}"
+              oninput="updateClassData(${cls.id}, 'grade', ${idx}, this.value)" />
+          </td>
+        `;
+      });
+
+      html += `
+        <td class="text-center">
+          <button onclick="deleteClassRow(${cls.id})" style="background:none;border:none;color:#ef4444;cursor:pointer;">
+            <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+          </button>
+        </td>
+      `;
+
+      tr.innerHTML = html;
+      tbody.appendChild(tr);
+      updateRowNumbers();
+      lucide.createIcons();
+    }
+
+    function renderClassRows() {
+      const tbody = document.getElementById('input-tbody');
+      tbody.innerHTML = '';
+      currentData.classes.forEach(cls => renderClassRow(cls));
+    }
+
+    function updateRowNumbers() {
+      const rows = document.querySelectorAll('#input-tbody tr');
+      rows.forEach((r, i) => {
+        const n = r.querySelector('.row-num');
+        if (n) n.textContent = i + 1;
+      });
+    }
+
+    function updateClassData(id, field, indexOrValue, value) {
+      const cls = currentData.classes.find(c => c.id === id);
+      if (cls) {
+        if (field === 'name') {
+          cls.name = indexOrValue;
+        } else if (field === 'studentCount') {
+          cls.studentCount = indexOrValue;
+        } else if (field === 'grade') {
+          cls.grades[indexOrValue] = value;
+        }
+      }
+    }
+
+    function deleteClassRow(id) {
+      currentData.classes = currentData.classes.filter(c => c.id !== id);
+      const tr = document.querySelector(`tr[data-id="${id}"]`);
+      if (tr) tr.remove();
+      updateRowNumbers();
+    }
+
+    function clearAllRows() {
+      currentData.classes = [];
+      document.getElementById('input-tbody').innerHTML = '';
+    }
+
+    function goToPage(pageNum) {
+      if (pageNum === 2) {
+        if (!currentData.subject || !currentData.teacher || !currentData.className || !currentData.quizGrade || !currentData.semester) {
+          alert('الرجاء ملء جميع البيانات الأساسية المطلوبة');
+          return;
+        }
+        if (currentData.classes.length === 0) {
+          alert('الرجاء إضافة بيانات الطالبات');
+          return;
+        }
+      }
+
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.remove('active');
+      document.getElementById('page3').classList.remove('active');
+
+      if (pageNum === 1) {
+        document.getElementById('page1').classList.add('active');
+      } else if (pageNum === 2) {
+        document.getElementById('page2').classList.add('active');
+        updateAnalysisPage();
+      } else if (pageNum === 3) {
+        document.getElementById('page3').classList.add('active');
+        updateComparisonPage();
+      }
+    }
+
+    function updateAnalysisPage() {
+      document.getElementById('header-subject').textContent = currentData.subject;
+      document.getElementById('header-teacher').textContent = currentData.teacher;
+      document.getElementById('header-class').textContent = currentData.className;
+      document.getElementById('main-title2').textContent = document.getElementById('main-title').textContent;
+      document.getElementById('school-name2').textContent = document.getElementById('school-name').textContent;
+
+      const guide = gradeGuides[currentData.quizGrade];
+
+      let maxMastery = 0, maxMasteryClass = '', maxDeficit = 0, maxDeficitClass = '';
+      let totalMastery = 0;
+
+      const thead = document.getElementById('analysis-thead');
+      thead.innerHTML = `
+        <tr style="background: var(--primary); color: #fff;">
+          <th class="p-2 text-right text-xs">الشعبة</th>
+          <th class="p-2 text-right text-xs">عدد الطالبات</th>
+          ${guide.map((g, i) => `<th class="p-2 text-center text-xs">${g.grade} (${g.range})</th>`).join('')}
+          <th class="p-2 text-center text-xs">المجموع</th>
+          <th class="p-2 text-center text-xs">% الإجادة</th>
+          <th class="p-2 text-center text-xs">% التدني</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById('analysis-tbody');
+      tbody.innerHTML = '';
+
+      // حساب البيانات أولاً
+      const classesData = currentData.classes.map(cls => {
+        const total = cls.grades.reduce((a, b) => a + parseInt(b || 0), 0);
+        const mastery = total > 0 ? Math.round(((parseInt(cls.grades[0] || 0) + parseInt(cls.grades[1] || 0)) / total) * 100) : 0;
+        const deficit = total > 0 ? Math.round(((parseInt(cls.grades[3] || 0) + parseInt(cls.grades[4] || 0)) / total) * 100) : 0;
+
+        if (mastery > maxMastery) {
+          maxMastery = mastery;
+          maxMasteryClass = cls.name || 'غير محدد';
+        }
+        if (deficit > maxDeficit) {
+          maxDeficit = deficit;
+          maxDeficitClass = cls.name || 'غير محدد';
+        }
+
+        totalMastery += mastery;
+
+        return { cls, total, mastery, deficit };
+      });
+
+      // ترتيب حسب الإجادة تنازلياً
+      classesData.sort((a, b) => b.mastery - a.mastery);
+
+      // عرض الجداول مرتبة
+      classesData.forEach(data => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-2 font-semibold text-slate-700">${data.cls.name || '—'}</td>
+          <td class="p-2 text-center font-semibold">${data.cls.studentCount || '—'}</td>
+          ${data.cls.grades.map(g => `<td class="text-center">${g || '0'}</td>`).join('')}
+          <td class="text-center font-bold">${data.total}</td>
+          <td class="text-center"><span class="level-badge level-A" style="background:var(--success);color:#fff;">${data.mastery}%</span></td>
+          <td class="text-center"><span class="level-badge level-E" style="background:var(--danger);color:#fff;">${data.deficit}%</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const avgMastery = classesData.length > 0 ? Math.round(totalMastery / classesData.length) : 0;
+
+      document.getElementById('best-mastery').textContent = maxMasteryClass;
+      document.getElementById('avg-mastery').textContent = avgMastery + '%';
+      document.getElementById('most-deficit').textContent = maxDeficit + '%';
+
+      const tableTitle = document.getElementById('table-title');
+      tableTitle.textContent = `📊 تحليل ${currentData.subject} - ${currentData.className} (درجة كاملة: ${currentData.quizGrade})`;
+
+      renderWeakestQuestionsTable();
+    }
+
+    const questionLevelOptions = {
+      'معرفة': 'معرفة',
+      'تطبيق': 'تطبيق',
+      'تقييم': 'تقييم'
+    };
+
+    const weaknessReasons = {
+      'ضعف المفاهيم الأساسية': 'ضعف المفاهيم الأساسية',
+      'عدم الفهم الكافي': 'عدم الفهم الكافي',
+      'صعوبة التطبيق': 'صعوبة التطبيق',
+      'عدم الممارسة الكافية': 'عدم الممارسة الكافية',
+      'مستوى السؤال صعب': 'مستوى السؤال صعب',
+      'ربط ضعيف بالدروس السابقة': 'ربط ضعيف بالدروس السابقة'
+    };
+
+    const suggestedSolutions = {
+      'إعادة تدريس الفكرة': 'إعادة تدريس الفكرة بطرق مختلفة وأمثلة إضافية',
+      'تمارين إضافية': 'تقديم تمارين تطبيقية إضافية وحل نماذج شاملة',
+      'جلسات تفاعلية': 'جلسات نقاش تفاعلية مع التركيز على الاستنتاجات',
+      'ممارسة موجهة': 'ممارسة موجهة مع تعزيز فوري ودعم شخصي',
+      'وسائل متنوعة': 'استخدام وسائل تعليمية متنوعة (مرئية، سمعية، عملية)',
+      'أنشطة إثرائية': 'أنشطة إثرائية وتطبيقات عملية'
+    };
+
+    function renderWeakestQuestionsTable() {
+      const tbody = document.getElementById('section-analysis-tbody');
+      tbody.innerHTML = '';
+      
+      const thead = document.getElementById('section-analysis-thead');
+      thead.innerHTML = `
+        <tr style="background: #d97706; color: #fff;">
+          <th class="p-3 text-right text-xs">الشعبة</th>
+          <th class="p-3 text-center text-xs">% الإجادة</th>
+          <th class="p-3 text-center text-xs">% التدني</th>
+          <th class="p-3 text-right text-xs">الحكم</th>
+          <th class="p-3 text-right text-xs">التوصية المقترحة</th>
+        </tr>
+      `;
+
+      currentData.classes.forEach(cls => {
+        const studentCount = parseInt(cls.studentCount || 0);
+        const totalCorrect = cls.grades.reduce((a, b) => a + parseInt(b || 0), 0);
+        
+        const masteryCount = parseInt(cls.grades[0] || 0) + parseInt(cls.grades[1] || 0);
+        const deficitCount = parseInt(cls.grades[3] || 0) + parseInt(cls.grades[4] || 0);
+        
+        const masteryPercent = studentCount > 0 ? Math.round((masteryCount / studentCount) * 100) : 0;
+        const deficitPercent = studentCount > 0 ? Math.round((deficitCount / studentCount) * 100) : 0;
+
+        let judgment = '';
+        let judgmentColor = '';
+        let judgmentBg = '';
+        let recommendation = '';
+
+        // معايير الحكم الجديدة
+        if (masteryPercent >= 70) {
+          judgment = '⭐ متميز';
+          judgmentColor = '#10b981';
+          judgmentBg = '#10b98130';
+          recommendation = 'برنامج إثراء';
+        } else if (masteryPercent >= 60) {
+          judgment = '✅ جيد';
+          judgmentColor = '#3b82f6';
+          judgmentBg = '#3b82f630';
+          recommendation = 'تعزيز إضافي';
+        } else if (masteryPercent >= 50) {
+          judgment = '📊 ملائم';
+          judgmentColor = '#f59e0b';
+          judgmentBg = '#f59e0b30';
+          recommendation = 'متابعة دورية';
+        } else if (masteryPercent >= 40) {
+          judgment = '⚠️ غير ملائم';
+          judgmentColor = '#ef6f3a';
+          judgmentBg = '#ef6f3a30';
+          recommendation = 'خطة علاجية';
+        } else {
+          judgment = '❌ يحتاج تدخل سريع';
+          judgmentColor = '#dc2626';
+          judgmentBg = '#dc262630';
+          recommendation = 'تدخل فوري';
+        }
+
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.innerHTML = `
+          <td class="p-3 text-right font-semibold text-slate-700">الشعبة ${cls.name}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded-full text-xs font-bold" style="background:#10b98120;color:#10b981;">${masteryPercent}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded-full text-xs font-bold" style="background:#dc262620;color:#dc2626;">${deficitPercent}%</span>
+          </td>
+          <td class="p-3 text-right">
+            <span class="px-2 py-1 rounded-full text-xs font-bold" style="background:${judgmentBg};color:${judgmentColor};">${judgment}</span>
+          </td>
+          <td class="p-3 text-right">
+            <select onchange="updateSectionRecommendation(${cls.id}, this.value)" 
+              style="width:150px;border:1.5px solid #cbd5e1;border-radius:6px;padding:5px;font-size:12px;background:#f8fafc;">
+              <option value="">-- اختر --</option>
+              <option value="therapy">خطة علاجية مكثفة</option>
+              <option value="meeting">لقاء مع الطالبات</option>
+              <option value="practice">تعزيز التمارين</option>
+              <option value="revision">مراجعة الدروس</option>
+              <option value="enrichment">برنامج إثراء</option>
+              <option value="motivation">جلسات تحفيز</option>
+              <option value="recognition">تكريم الطالبات</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateSectionRecommendation(classId, recommendation) {
+      // حفظ التوصية المختارة للشعبة
+      const cls = currentData.classes.find(c => c.id === classId);
+      if (cls) {
+        cls.recommendation = recommendation;
+      }
+    }
+
+    let savedAnalyses = [];
+
+    async function saveAnalysisData() {
+      // تحقق من وجود البيانات الأساسية
+      if (!currentData.subject || !currentData.teacher || !currentData.className) {
+        showNotification('الرجاء إدخال البيانات الأساسية أولاً ❌', 'error');
+        return;
+      }
+
+      if (currentData.classes.length === 0) {
+        showNotification('الرجاء إضافة بيانات الشعب ❌', 'error');
+        return;
+      }
+
+      // تعطيل الزر أثناء الحفظ
+      const saveBtn = event?.target;
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.style.opacity = '0.6';
+      }
+
+      try {
+        const guide = gradeGuides[currentData.quizGrade];
+        const classesData = currentData.classes.map(cls => {
+          const total = cls.grades.reduce((a, b) => a + parseInt(b || 0), 0);
+          const mastery = total > 0 ? Math.round(((parseInt(cls.grades[0] || 0) + parseInt(cls.grades[1] || 0)) / total) * 100) : 0;
+          const deficit = total > 0 ? Math.round(((parseInt(cls.grades[3] || 0) + parseInt(cls.grades[4] || 0)) / total) * 100) : 0;
+          return { mastery, deficit };
+        });
+
+        const totalMastery = classesData.reduce((sum, c) => sum + c.mastery, 0);
+        const avgMastery = classesData.length > 0 ? Math.round(totalMastery / classesData.length) : 0;
+
+        const record = {
+          subject: currentData.subject,
+          teacher: currentData.teacher,
+          class: currentData.className,
+          stage: extractStage(currentData.className),
+          semester: currentData.semester,
+          quiz_grade: currentData.quizGrade,
+          sections: JSON.stringify(currentData.classes.map(c => ({ name: c.name, count: c.studentCount }))),
+          mastery_percent: classesData.length > 0 ? Math.max(...classesData.map(c => c.mastery)) : 0,
+          deficit_percent: classesData.length > 0 ? Math.max(...classesData.map(c => c.deficit)) : 0,
+          avg_mastery: avgMastery,
+          timestamp: new Date().toISOString()
+        };
+
+        const result = await window.dataSdk.create(record);
+        if (result.isOk) {
+          showNotification('تم حفظ البيانات بنجاح ✅', 'success');
+        } else {
+          showNotification('حدث خطأ: ' + (result.error?.message || 'غير معروف') + ' ❌', 'error');
+        }
+      } catch (err) {
+        showNotification('حدث خطأ في الحفظ ❌', 'error');
+        console.error('Save error:', err);
+      } finally {
+        // إعادة تفعيل الزر
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.style.opacity = '1';
+        }
+      }
+    }
+
+    function extractStage(className) {
+      const stageMap = {
+        'الصف السادس': '6',
+        'الصف السابع': '7',
+        'الصف الثامن': '8',
+        'الصف التاسع': '9',
+        'الصف العاشر': '10'
+      };
+      return stageMap[className] || '';
+    }
+
+    function showNotification(message, type) {
+      const notifDiv = document.createElement('div');
+      notifDiv.textContent = message;
+      notifDiv.style.cssText = `
+        position: fixed; top: 20px; right: 20px; padding: 12px 20px;
+        background: ${type === 'success' ? '#10b981' : '#ef4444'};
+        color: white; border-radius: 6px; font-weight: 600; z-index: 9999;
+        animation: slideIn 0.3s ease-out;
+      `;
+      document.body.appendChild(notifDiv);
+      setTimeout(() => notifDiv.remove(), 3000);
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const dataHandler = {
+      onDataChanged(data) {
+        savedAnalyses = data;
+      }
+    };
+
+    async function initDataSDK() {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        console.error('Data SDK init failed');
+      }
+    }
+
+    initDataSDK();
+
+    function updateComparisonPage() {
+      const filterType = document.getElementById('compare-filter-type').value;
+      
+      if (!filterType) {
+        document.getElementById('compare-secondary-filter').innerHTML = '<option value="">-- اختياري --</option>';
+        clearComparisonDisplay();
+        return;
+      }
+
+      updateComparisonFilters();
+    }
+
+    function updateComparisonFilters() {
+      const filterType = document.getElementById('compare-filter-type').value;
+      const secondarySelect = document.getElementById('compare-secondary-filter');
+      const secondaryLabel = document.getElementById('secondary-label');
+      const tertiarySelect = document.getElementById('compare-tertiary-filter');
+      const tertiaryLabel = document.getElementById('tertiary-label');
+      
+      secondarySelect.innerHTML = '<option value="">-- اختر --</option>';
+      tertiarySelect.innerHTML = '<option value="">-- اختر --</option>';
+      tertiarySelect.style.display = 'none';
+      tertiaryLabel.style.display = 'none';
+
+      if (!filterType) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      const defaultSubjects = ['الرياضيات', 'اللغة العربية', 'اللغة الإنجليزية', 'التربية الإسلامية', 'الدراسات الاجتماعية', 'العلوم'];
+      const defaultStages = ['6', '7', '8', '9', '10'];
+      const stageNames = {
+        '6': 'الصف السادس',
+        '7': 'الصف السابع',
+        '8': 'الصف الثامن',
+        '9': 'الصف التاسع',
+        '10': 'الصف العاشر'
+      };
+
+      if (filterType === 'by_subject') {
+        // حسب المادة: اختر المادة لترى البيانات لها
+        secondaryLabel.textContent = 'اختر المادة';
+        tertiaryLabel.style.display = 'none';
+        tertiarySelect.style.display = 'none';
+        
+        // اظهر المواد الافتراضية دائماً
+        defaultSubjects.forEach(subject => {
+          const option = document.createElement('option');
+          option.value = subject;
+          option.textContent = subject;
+          secondarySelect.appendChild(option);
+        });
+      } else if (filterType === 'by_grade') {
+        // حسب المرحلة: اختر المرحلة لترى البيانات لها
+        secondaryLabel.textContent = 'اختر المرحلة الدراسية';
+        tertiaryLabel.style.display = 'none';
+        tertiarySelect.style.display = 'none';
+        
+        // اظهر المراحل الافتراضية دائماً
+        defaultStages.forEach(stage => {
+          const option = document.createElement('option');
+          option.value = stage;
+          option.textContent = stageNames[stage];
+          secondarySelect.appendChild(option);
+        });
+      } else if (filterType === 'by_test') {
+        // حسب الاختبار: الأول اختر المادة، الثاني اختر المرحلة
+        secondaryLabel.textContent = 'اختر المادة';
+        tertiaryLabel.style.display = 'block';
+        tertiaryLabel.textContent = 'اختر المرحلة الدراسية';
+        tertiarySelect.style.display = 'block';
+        
+        // اظهر المواد الافتراضية دائماً
+        defaultSubjects.forEach(subject => {
+          const option = document.createElement('option');
+          option.value = subject;
+          option.textContent = subject;
+          secondarySelect.appendChild(option);
+        });
+      }
+
+      clearComparisonDisplay();
+    }
+
+    function updateSecondaryFilter() {
+      const filterType = document.getElementById('compare-filter-type').value;
+      const secondaryValue = document.getElementById('compare-secondary-filter').value;
+      const tertiarySelect = document.getElementById('compare-tertiary-filter');
+
+      tertiarySelect.innerHTML = '<option value="">-- اختر --</option>';
+
+      if (!filterType || !secondaryValue) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      const stageNames = {
+        '6': 'الصف السادس',
+        '7': 'الصف السابع',
+        '8': 'الصف الثامن',
+        '9': 'الصف التاسع',
+        '10': 'الصف العاشر'
+      };
+
+      if (filterType === 'by_test') {
+        const stageSet = new Set();
+        savedAnalyses.forEach(record => {
+          if (record.subject === secondaryValue) {
+            stageSet.add(record.stage);
+          }
+        });
+        
+        Array.from(stageSet).sort((a, b) => parseInt(a) - parseInt(b)).forEach(stage => {
+          const option = document.createElement('option');
+          option.value = stage;
+          option.textContent = stageNames[stage] || stage;
+          tertiarySelect.appendChild(option);
+        });
+      }
+
+      clearComparisonDisplay();
+    }
+
+    function updateComparisonDisplay() {
+      const filterType = document.getElementById('compare-filter-type').value;
+      const secondaryValue = document.getElementById('compare-secondary-filter').value;
+      const tertiaryValue = document.getElementById('compare-tertiary-filter').value;
+
+      if (!filterType) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      if (filterType === 'by_subject' && secondaryValue) {
+        displaySubjectComparison(savedAnalyses.filter(r => r.stage === secondaryValue), secondaryValue);
+      } 
+      else if (filterType === 'by_grade' && secondaryValue) {
+        displayGradeComparison(savedAnalyses.filter(r => r.stage === secondaryValue), secondaryValue);
+      }
+      else if (filterType === 'by_test' && secondaryValue && tertiaryValue) {
+        displayTestComparison(savedAnalyses.filter(r => r.subject === secondaryValue && r.stage === tertiaryValue), secondaryValue, tertiaryValue);
+      }
+      else {
+        clearComparisonDisplay();
+      }
+    }
+
+    function displayTestComparison(filtered, subject, stage) {
+      // مقارنة الاختبارات (الأول والثاني) لنفس المادة والمرحلة
+      if (filtered.length === 0) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      // تجميع حسب درجة الاختبار (نوع الاختبار)
+      const testData = {};
+      filtered.forEach(record => {
+        const testName = record.quiz_grade === '10' ? 'الاختبار الأول (10 درجات)' : 'الاختبار الثاني (15 درجة)';
+        if (!testData[testName]) {
+          testData[testName] = [];
+        }
+        testData[testName].push(record);
+      });
+
+      // تحديث البطاقات الإحصائية
+      const tests = Object.keys(testData);
+      let bestTest = '';
+      let bestAvg = 0;
+      let worstTest = '';
+      let worstAvg = 100;
+      let totalAvg = 0;
+
+      tests.forEach(test => {
+        const records = testData[test];
+        const avgMastery = records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length;
+        totalAvg += avgMastery;
+
+        if (avgMastery > bestAvg) {
+          bestAvg = avgMastery;
+          bestTest = test;
+        }
+        if (avgMastery < worstAvg) {
+          worstAvg = avgMastery;
+          worstTest = test;
+        }
+      });
+
+      document.getElementById('comp-best-subject').textContent = bestTest || '—';
+      document.getElementById('comp-avg-mastery').textContent = Math.round(totalAvg / tests.length) + '%' || '—';
+      document.getElementById('comp-worst-subject').textContent = worstTest || '—';
+
+      // جدول المقارنة
+      const thead = document.getElementById('comparison-thead');
+      const tbody = document.getElementById('comparison-tbody');
+
+      thead.innerHTML = `
+        <tr style="background: #9333ea; color: #fff;">
+          <th class="p-3 text-right text-xs">الاختبار</th>
+          <th class="p-3 text-center text-xs">عدد المعلمات</th>
+          <th class="p-3 text-center text-xs">أعلى إجادة</th>
+          <th class="p-3 text-center text-xs">أقل إجادة</th>
+          <th class="p-3 text-center text-xs">متوسط الإجادة</th>
+          <th class="p-3 text-center text-xs">الحكم</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = '';
+
+      // ترتيب الاختبارات
+      const sortedTests = tests.sort().reverse();
+
+      sortedTests.forEach(test => {
+        const records = testData[test];
+        const masteryValues = records.map(r => r.avg_mastery);
+        const maxMastery = Math.max(...masteryValues);
+        const minMastery = Math.min(...masteryValues);
+        const avgMastery = Math.round(records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length);
+
+        const rating = getPerformanceRating(avgMastery);
+
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.innerHTML = `
+          <td class="p-3 text-right font-bold text-slate-800">${test}</td>
+          <td class="p-3 text-center font-semibold">${records.length}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#10b98130;color:#10b981;">${maxMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#f5970030;color:#d97706;">${minMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#06b6d430;color:#0891b2;">${avgMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:${rating.bg};color:${rating.color};">${rating.label}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // جدول أداء المعلمات
+      renderTeachersPerformance(filtered);
+      renderTopAndLowest(filtered);
+    }
+
+    function displayGradeComparison(filtered, subject) {
+      // حسب المادة: اعرض جميع المراحل لهذه المادة
+      if (filtered.length === 0) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      const stageNames = {
+        '6': 'الصف السادس',
+        '7': 'الصف السابع',
+        '8': 'الصف الثامن',
+        '9': 'الصف التاسع',
+        '10': 'الصف العاشر'
+      };
+
+      // تجميع حسب المرحلة
+      const stageData = {};
+      filtered.forEach(record => {
+        if (!stageData[record.stage]) {
+          stageData[record.stage] = [];
+        }
+        stageData[record.stage].push(record);
+      });
+
+      // تحديث البطاقات
+      const stages = Object.keys(stageData);
+      let bestStage = '';
+      let bestAvg = 0;
+      let worstStage = '';
+      let worstAvg = 100;
+      let totalAvg = 0;
+
+      stages.forEach(stage => {
+        const records = stageData[stage];
+        const avgMastery = records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length;
+        totalAvg += avgMastery;
+
+        if (avgMastery > bestAvg) {
+          bestAvg = avgMastery;
+          bestStage = stageNames[stage];
+        }
+        if (avgMastery < worstAvg) {
+          worstAvg = avgMastery;
+          worstStage = stageNames[stage];
+        }
+      });
+
+      document.getElementById('comp-best-subject').textContent = bestStage || '—';
+      document.getElementById('comp-avg-mastery').textContent = Math.round(totalAvg / stages.length) + '%' || '—';
+      document.getElementById('comp-worst-subject').textContent = worstStage || '—';
+
+      // جدول المقارنة
+      const thead = document.getElementById('comparison-thead');
+      const tbody = document.getElementById('comparison-tbody');
+
+      thead.innerHTML = `
+        <tr style="background: #9333ea; color: #fff;">
+          <th class="p-3 text-right text-xs">الصف</th>
+          <th class="p-3 text-center text-xs">عدد المعلمات</th>
+          <th class="p-3 text-center text-xs">أعلى إجادة</th>
+          <th class="p-3 text-center text-xs">أقل إجادة</th>
+          <th class="p-3 text-center text-xs">متوسط الإجادة</th>
+          <th class="p-3 text-center text-xs">الحكم</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = '';
+
+      const sortedStages = stages.sort().map(s => parseInt(s)).sort((a, b) => a - b);
+
+      sortedStages.forEach(stage => {
+        const records = stageData[stage];
+        const masteryValues = records.map(r => r.avg_mastery);
+        const maxMastery = Math.max(...masteryValues);
+        const minMastery = Math.min(...masteryValues);
+        const avgMastery = Math.round(records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length);
+
+        const rating = getPerformanceRating(avgMastery);
+
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.innerHTML = `
+          <td class="p-3 text-right font-bold text-slate-800">${stageNames[stage]}</td>
+          <td class="p-3 text-center font-semibold">${records.length}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#10b98130;color:#10b981;">${maxMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#f5970030;color:#d97706;">${minMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#06b6d430;color:#0891b2;">${avgMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:${rating.bg};color:${rating.color};">${rating.label}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // جدول أداء المعلمات
+      renderTeachersPerformance(filtered);
+      renderTopAndLowest(filtered);
+    }
+
+    function displayStageComparison(filtered, stage) {
+      // حسب المرحلة: اعرض جميع المواد لهذه المرحلة
+      if (filtered.length === 0) {
+        clearComparisonDisplay();
+        return;
+      }
+
+      // تجميع حسب المادة
+      const subjectData = {};
+      filtered.forEach(record => {
+        if (!subjectData[record.subject]) {
+          subjectData[record.subject] = [];
+        }
+        subjectData[record.subject].push(record);
+      });
+
+      // تحديث البطاقات
+      const subjects = Object.keys(subjectData);
+      let bestSubject = '';
+      let bestAvg = 0;
+      let worstSubject = '';
+      let worstAvg = 100;
+      let totalAvg = 0;
+
+      subjects.forEach(subject => {
+        const records = subjectData[subject];
+        const avgMastery = records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length;
+        totalAvg += avgMastery;
+
+        if (avgMastery > bestAvg) {
+          bestAvg = avgMastery;
+          bestSubject = subject;
+        }
+        if (avgMastery < worstAvg) {
+          worstAvg = avgMastery;
+          worstSubject = subject;
+        }
+      });
+
+      document.getElementById('comp-best-subject').textContent = bestSubject || '—';
+      document.getElementById('comp-avg-mastery').textContent = Math.round(totalAvg / subjects.length) + '%' || '—';
+      document.getElementById('comp-worst-subject').textContent = worstSubject || '—';
+
+      // جدول المقارنة
+      const thead = document.getElementById('comparison-thead');
+      const tbody = document.getElementById('comparison-tbody');
+
+      thead.innerHTML = `
+        <tr style="background: #9333ea; color: #fff;">
+          <th class="p-3 text-right text-xs">المادة</th>
+          <th class="p-3 text-center text-xs">عدد المعلمات</th>
+          <th class="p-3 text-center text-xs">أعلى إجادة</th>
+          <th class="p-3 text-center text-xs">أقل إجادة</th>
+          <th class="p-3 text-center text-xs">متوسط الإجادة</th>
+          <th class="p-3 text-center text-xs">الحكم</th>
+        </tr>
+      `;
+
+      tbody.innerHTML = '';
+
+      const sortedSubjects = subjects.sort((a, b) => {
+        const avgA = subjectData[a].reduce((sum, r) => sum + r.avg_mastery, 0) / subjectData[a].length;
+        const avgB = subjectData[b].reduce((sum, r) => sum + r.avg_mastery, 0) / subjectData[b].length;
+        return avgB - avgA;
+      });
+
+      sortedSubjects.forEach(subject => {
+        const records = subjectData[subject];
+        const masteryValues = records.map(r => r.avg_mastery);
+        const maxMastery = Math.max(...masteryValues);
+        const minMastery = Math.min(...masteryValues);
+        const avgMastery = Math.round(records.reduce((sum, r) => sum + r.avg_mastery, 0) / records.length);
+
+        const rating = getPerformanceRating(avgMastery);
+
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.innerHTML = `
+          <td class="p-3 text-right font-bold text-slate-800">${subject}</td>
+          <td class="p-3 text-center font-semibold">${records.length}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#10b98130;color:#10b981;">${maxMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#f5970030;color:#d97706;">${minMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#06b6d430;color:#0891b2;">${avgMastery}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:${rating.bg};color:${rating.color};">${rating.label}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // جدول أداء المعلمات
+      renderTeachersPerformance(filtered);
+      renderTopAndLowest(filtered);
+    }
+    function clearComparisonDisplay() {
+      document.getElementById('comparison-thead').innerHTML = '';
+      document.getElementById('comparison-tbody').innerHTML = '';
+      document.getElementById('comp-best-subject').textContent = '—';
+      document.getElementById('comp-avg-mastery').textContent = '—';
+      document.getElementById('comp-worst-subject').textContent = '—';
+      document.getElementById('teachers-thead').innerHTML = '';
+      document.getElementById('teachers-tbody').innerHTML = '';
+      document.getElementById('top-mastery-list').innerHTML = '';
+      document.getElementById('top-deficit-list').innerHTML = '';
+    }
+
+    function getPerformanceRating(mastery) {
+      if (mastery >= 70) return { label: '⭐ متميز', color: '#10b981', bg: '#10b98130' };
+      if (mastery >= 60) return { label: '✅ جيد', color: '#3b82f6', bg: '#3b82f630' };
+      if (mastery >= 50) return { label: '📊 ملائم', color: '#f59e0b', bg: '#f59e0b30' };
+      if (mastery >= 40) return { label: '⚠️ غير ملائم', color: '#ef6f3a', bg: '#ef6f3a30' };
+      return { label: '❌ يحتاج تدخل سريع', color: '#dc2626', bg: '#dc262630' };
+    }
+
+    function renderTopAndLowest(filtered) {
+      const topMasteryList = document.getElementById('top-mastery-list');
+      const topDeficitList = document.getElementById('top-deficit-list');
+
+      topMasteryList.innerHTML = '';
+      topDeficitList.innerHTML = '';
+
+      // ترتيب حسب الإجادة والتدني
+      const sorted = [...filtered].sort((a, b) => b.mastery_percent - a.mastery_percent);
+
+      // أعلى 5 إجادة
+      sorted.slice(0, 5).forEach((record, idx) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:8px 10px; background:#f0fdf4; border-right:3px solid #10b981; border-radius:4px; font-size:12px;';
+        div.innerHTML = `
+          <div style="font-weight:600; color:#10b981;">${idx + 1}. ${record.teacher} - ${record.subject}</div>
+          <div style="color:#64748b; font-size:11px; margin-top:2px;">${record.mastery_percent}% إجادة</div>
+        `;
+        topMasteryList.appendChild(div);
+      });
+
+      // أعلى 5 تدني
+      const sortedByDeficit = [...filtered].sort((a, b) => b.deficit_percent - a.deficit_percent);
+      sortedByDeficit.slice(0, 5).forEach((record, idx) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:8px 10px; background:#fef2f2; border-right:3px solid #dc2626; border-radius:4px; font-size:12px;';
+        div.innerHTML = `
+          <div style="font-weight:600; color:#dc2626;">${idx + 1}. ${record.teacher} - ${record.subject}</div>
+          <div style="color:#64748b; font-size:11px; margin-top:2px;">${record.deficit_percent}% تدني</div>
+        `;
+        topDeficitList.appendChild(div);
+      });
+    }
+
+    function renderTeachersPerformance(filtered) {
+      const thead = document.getElementById('teachers-thead');
+      const tbody = document.getElementById('teachers-tbody');
+      tbody.innerHTML = '';
+
+      thead.innerHTML = `
+        <tr style="background: #1e40af; color: #fff;">
+          <th class="p-3 text-right text-xs">المادة</th>
+          <th class="p-3 text-right text-xs">المعلمة</th>
+          <th class="p-3 text-center text-xs">الصف</th>
+          <th class="p-3 text-center text-xs">نسبة الإجادة</th>
+          <th class="p-3 text-center text-xs">نسبة التدني</th>
+          <th class="p-3 text-center text-xs">الفصل</th>
+        </tr>
+      `;
+
+      // ترتيب حسب المادة ثم الإجادة
+      const sorted = filtered.sort((a, b) => {
+        if (a.subject !== b.subject) {
+          return a.subject.localeCompare(b.subject, 'ar');
+        }
+        return b.mastery_percent - a.mastery_percent;
+      });
+
+      sorted.forEach(record => {
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        
+        let masteryBg = record.mastery_percent >= 70 ? '#10b98130' : record.mastery_percent >= 50 ? '#3b82f630' : '#dc262630';
+        let masteryColor = record.mastery_percent >= 70 ? '#10b981' : record.mastery_percent >= 50 ? '#3b82f6' : '#dc2626';
+
+        tr.innerHTML = `
+          <td class="p-3 text-right font-semibold">${record.subject}</td>
+          <td class="p-3 text-right">${record.teacher}</td>
+          <td class="p-3 text-center text-sm">${record.class}</td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:${masteryBg};color:${masteryColor};">${record.mastery_percent}%</span>
+          </td>
+          <td class="p-3 text-center">
+            <span class="px-2 py-1 rounded text-xs font-bold" style="background:#dc262630;color:#dc2626;">${record.deficit_percent}%</span>
+          </td>
+          <td class="p-3 text-center text-sm">${record.semester}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showRecommendations(key) {
+      const content = document.getElementById('recommend-content');
+      if (key && recommendations[key]) {
+        content.textContent = recommendations[key];
+        content.style.display = 'block';
+      } else {
+        content.style.display = 'none';
+      }
+    }
+
+    async function loadDemoData() {
+      const demoClasses = [
+        { id: 1, name: '1', studentCount: '25', grades: ['22', '2', '1', '0', '0'] },
+        { id: 2, name: '2', studentCount: '24', grades: ['15', '6', '2', '1', '0'] },
+        { id: 3, name: '3', studentCount: '26', grades: ['12', '8', '4', '2', '0'] },
+        { id: 4, name: '4', studentCount: '23', grades: ['8', '6', '5', '3', '1'] },
+        { id: 5, name: '5', studentCount: '20', grades: ['3', '2', '5', '6', '4'] }
+      ];
+
+      currentData.subject = 'الرياضيات';
+      currentData.teacher = 'أ.د. فاطمة محمد';
+      currentData.className = 'الصف السابع';
+      currentData.quizGrade = '15';
+      currentData.semester = 'الفصل الأول';
+      currentData.classes = demoClasses;
+
+      document.getElementById('teacher_name').value = currentData.teacher;
+      document.getElementById('subject_name').value = currentData.subject;
+      document.getElementById('class_name').value = currentData.className;
+      document.getElementById('quiz_grade').value = currentData.quizGrade;
+      document.getElementById('semester').value = currentData.semester;
+
+      updateConfig();
+
+      // حفظ كل شعبة كسجل منفصل في الـ Data SDK
+      for (const cls of demoClasses) {
+        const total = cls.grades.reduce((a, b) => a + parseInt(b || 0), 0);
+        const mastery = total > 0 ? Math.round(((parseInt(cls.grades[0] || 0) + parseInt(cls.grades[1] || 0)) / total) * 100) : 0;
+        const deficit = total > 0 ? Math.round(((parseInt(cls.grades[3] || 0) + parseInt(cls.grades[4] || 0)) / total) * 100) : 0;
+
+        const record = {
+          id: 'demo_' + cls.id + '_' + Date.now(),
+          subject: currentData.subject,
+          teacher: currentData.teacher,
+          class: 'الشعبة ' + cls.name,
+          stage: '7',
+          semester: currentData.semester,
+          quiz_grade: currentData.quizGrade,
+          sections: cls.name,
+          mastery_percent: mastery,
+          deficit_percent: deficit,
+          avg_mastery: mastery,
+          timestamp: new Date().toISOString()
+        };
+
+        const result = await window.dataSdk.create(record);
+        if (!result.isOk) {
+          console.error('Error saving demo data:', result.error);
+        }
+      }
+      
+      showNotification('تم تحميل البيانات التجريبية بنجاح ✅', 'success');
+    }
+
+    function clearDemoData() {
+      currentData.classes = [];
+      currentData.subject = '';
+      currentData.teacher = '';
+      currentData.className = '';
+      currentData.quizGrade = '';
+      currentData.semester = '';
+
+      document.getElementById('teacher_name').value = '';
+      document.getElementById('subject_name').value = '';
+      document.getElementById('class_name').value = '';
+      document.getElementById('quiz_grade').value = '';
+      document.getElementById('semester').value = '';
+
+      document.getElementById('input-thead').innerHTML = '';
+      document.getElementById('input-tbody').innerHTML = '';
+      document.getElementById('grading-guide').style.display = 'none';
+      document.getElementById('input-section').style.display = 'none';
+
+      showNotification('تم مسح البيانات بنجاح 🗑️', 'success');
+    }
+
+    function exportToExcel() {
+      if (!currentData.subject || !currentData.teacher || currentData.classes.length === 0) {
+        showNotification('الرجاء إدخال البيانات الأساسية أولاً ❌', 'error');
+        return;
+      }
+
+      const ws_data = [
+        ['معلومات التحليل'],
+        ['المادة', currentData.subject],
+        ['المعلمة', currentData.teacher],
+        ['الصف', currentData.className],
+        ['درجة الاختبار', currentData.quizGrade],
+        ['الفصل الدراسي', currentData.semester],
+        [],
+        ['بيانات الشعب']
+      ];
+
+      const guide = gradeGuides[currentData.quizGrade];
+      const headers = ['الشعبة', 'عدد الطالبات', ...guide.map(g => `${g.grade} (${g.range})`)];
+      ws_data.push(headers);
+
+      currentData.classes.forEach(cls => {
+        const row = [cls.name || '', cls.studentCount || ''];
+        cls.grades.forEach(g => row.push(g || ''));
+        ws_data.push(row);
+      });
+
+      // إنشء ملف CSV
+      let csv = ws_data.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+      
+      // تحويل إلى Blob
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `تحليل_${currentData.subject}_${new Date().toISOString().split('T')[0]}.csv`;
+      link.click();
+
+      showNotification('تم تصدير البيانات بنجاح ✅', 'success');
+    }
+
+    function importFromExcel(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const text = e.target.result;
+          const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+          
+          if (lines.length < 8) {
+            showNotification('صيغة الملف غير صحيحة ❌', 'error');
+            return;
+          }
+
+          // استخراج المعلومات الأساسية
+          const metadata = {};
+          for (let i = 0; i < 6; i++) {
+            const parts = lines[i].split(',').map(p => p.replace(/"/g, ''));
+            if (parts.length >= 2) {
+              const key = parts[0].trim();
+              const value = parts[1].trim();
+              
+              if (key === 'المادة') metadata.subject = value;
+              if (key === 'المعلمة') metadata.teacher = value;
+              if (key === 'الصف') metadata.className = value;
+              if (key === 'درجة الاختبار') metadata.quizGrade = value;
+              if (key === 'الفصل الدراسي') metadata.semester = value;
+            }
+          }
+
+          // التحقق من المعلومات المستخرجة
+          if (!metadata.subject || !metadata.teacher || !metadata.quizGrade) {
+            showNotification('البيانات الأساسية غير كاملة ❌', 'error');
+            return;
+          }
+
+          // تحديث الحقول
+          currentData.subject = metadata.subject;
+          currentData.teacher = metadata.teacher;
+          currentData.className = metadata.className;
+          currentData.quizGrade = metadata.quizGrade;
+          currentData.semester = metadata.semester;
+
+          document.getElementById('teacher_name').value = metadata.teacher;
+          document.getElementById('subject_name').value = metadata.subject;
+          document.getElementById('class_name').value = metadata.className;
+          document.getElementById('quiz_grade').value = metadata.quizGrade;
+          document.getElementById('semester').value = metadata.semester;
+
+          // استخراج بيانات الشعب
+          const headerLineIndex = lines.findIndex(line => line.includes('الشعبة'));
+          if (headerLineIndex === -1) {
+            showNotification('لم يتم العثور على بيانات الشعب ❌', 'error');
+            return;
+          }
+
+          currentData.classes = [];
+          nextId = 1;
+
+          for (let i = headerLineIndex + 1; i < lines.length; i++) {
+            const parts = lines[i].split(',').map(p => p.replace(/"/g, '').trim()).filter(p => p);
+            if (parts.length < 2) continue;
+
+            const classData = {
+              id: nextId++,
+              name: parts[0],
+              studentCount: parts[1],
+              grades: parts.slice(2)
+            };
+            currentData.classes.push(classData);
+          }
+
+          updateConfig();
+          showNotification(`تم استيراد البيانات بنجاح! (${currentData.classes.length} شعبة) ✅`, 'success');
+          document.getElementById('excel-input').value = '';
+        } catch (err) {
+          showNotification('حدث خطأ في قراءة الملف ❌', 'error');
+          console.error('Import error:', err);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // SDK Init
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+      document.getElementById('main-title').textContent = config.title || defaultConfig.title;
+        document.getElementById('main-title2').textContent = config.title || defaultConfig.title;
+        document.getElementById('main-title3').textContent = config.title || defaultConfig.title;
+        document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+        document.getElementById('school-name2').textContent = config.school_name || defaultConfig.school_name;
+        document.getElementById('school-name3').textContent = config.school_name || defaultConfig.school_name;
+        document.getElementById('designer-display').textContent = config.designer_name || defaultConfig.designer_name;
+        document.getElementById('designer-display3').textContent = config.designer_name || defaultConfig.designer_name;
+        document.getElementById('page1-designer').textContent = config.designer_name || defaultConfig.designer_name;
+        document.getElementById('page2-designer').textContent = config.designer_name || defaultConfig.designer_name;
+        document.getElementById('page3-designer').textContent = config.designer_name || defaultConfig.designer_name;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['title', config.title || defaultConfig.title],
+        ['school_name', config.school_name || defaultConfig.school_name],
+        ['designer_name', config.designer_name || defaultConfig.designer_name],
+        ['semester', config.semester || defaultConfig.semester]
+      ])
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e31274e54a5a145',t:'MTc3NDY0MzQzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
